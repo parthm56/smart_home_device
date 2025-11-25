@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel One | Next-Gen Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#007AFF', // Trustworthy Blue
+                            dark: '#0F172A',
+                            light: '#F8FAFC',
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(0, 122, 255, 0.3)',
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for the Night Vision Slider */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        .slider-image {
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .resize-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #007AFF;
+            cursor: ew-resize;
+            z-index: 20;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .resize-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #007AFF;
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3Cpath d='m15 6-6 6 6 6'/%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* 3D Camera Simulation using CSS Gradients */
+        .camera-body {
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e2e8f0 100%);
+            box-shadow: inset -10px -10px 30px rgba(0,0,0,0.1), 20px 40px 60px rgba(0,0,0,0.2);
+        }
+        
+        .camera-lens-outer {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), inset -2px -2px 5px rgba(0,0,0,0.5);
+        }
+
+        .camera-lens-inner {
+            background: radial-gradient(circle at 40% 40%, #3b82f6 0%, #0f172a 60%, #000000 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-brand-blue rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Sentinel</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#overview" class="hover:text-brand-blue transition">Overview</a>
+                    <a href="#app" class="hover:text-brand-blue transition">App</a>
+                    <a href="#night-vision" class="hover:text-brand-blue transition">Night Vision</a>
+                    <a href="#specs" class="hover:text-brand-blue transition">Specs</a>
+                </div>
+                <button class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-medium text-sm hover:bg-brand-blue transition-colors duration-300 shadow-lg shadow-brand-blue/20">
+                    Pre-order $199
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="overview" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-blue-100 rounded-full blur-3xl opacity-50"></div>
+            <div class="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] bg-slate-200 rounded-full blur-3xl opacity-50"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left: Content -->
+            <div class="space-y-8 z-10 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-brand-blue text-sm font-semibold tracking-wide">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-blue"></span>
+                    </span>
+                    Next Generation Security
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-tight tracking-tight">
+                    Secure your world, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-blue-400">beautifully.</span>
+                </h1>
+                <p class="text-lg text-slate-500 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    The Sentinel One blends gallery-worthy industrial design with military-grade encryption and 4K clarity. It’s not just a camera; it’s peace of mind.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button class="bg-brand-blue text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-600 transition shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                        Buy Now <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <button class="bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-semibold text-lg hover:border-brand-blue hover:text-brand-blue transition flex items-center justify-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i> Watch Film
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: 3D CSS Camera Render -->
+            <div class="relative h-[500px] flex items-center justify-center perspective-1000">
+                <!-- The Floating Camera Object -->
+                <div class="relative w-80 h-80 animate-float">
+                    <!-- Camera Body (Sphere/Pill shape) -->
+                    <div class="camera-body w-full h-full rounded-[3rem] relative flex items-center justify-center transform rotate-y-12">
+                        <!-- Status LED -->
+                        <div class="absolute top-8 w-2 h-2 bg-green-400 rounded-full shadow-[0_0_10px_#4ade80] animate-pulse"></div>
+                        
+                        <!-- Black Lens Housing -->
+                        <div class="camera-lens-outer w-48 h-48 rounded-full flex items-center justify-center relative overflow-hidden">
+                            <!-- Inner Lens Glass -->
+                            <div class="camera-lens-inner w-24 h-24 rounded-full relative">
+                                <!-- Lens Reflection -->
+                                <div class="absolute top-4 right-4 w-6 h-6 bg-white rounded-full opacity-20 blur-[2px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Elements around it -->
+                    <div class="absolute -right-12 top-20 bg-white p-4 rounded-2xl shadow-xl animate-pulse-slow z-20">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-green-100 p-2 rounded-full text-green-600">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Status</p>
+                                <p class="text-sm font-bold text-slate-900">Online</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -left-8 bottom-12 bg-white p-4 rounded-2xl shadow-xl animate-pulse-slow z-20" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-blue-100 p-2 rounded-full text-brand-blue">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Encryption</p>
+                                <p class="text-sm font-bold text-slate-900">AES-256</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 1: See Everything (App Integration) -->
+    <section id="app" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left: Hardware Close-up (Simulated Image) -->
+                <div class="order-2 lg:order-1 relative">
+                    <!-- Mobile Mockup -->
+                    <div class="relative mx-auto border-gray-800 bg-gray-800 border-[14px] rounded-[2.5rem] h-[600px] w-[300px] shadow-xl">
+                        <div class="h-[32px] w-[3px] bg-gray-800 absolute -start-[17px] top-[72px] rounded-s-lg"></div>
+                        <div class="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[124px] rounded-s-lg"></div>
+                        <div class="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[178px] rounded-s-lg"></div>
+                        <div class="h-[64px] w-[3px] bg-gray-800 absolute -end-[17px] top-[142px] rounded-e-lg"></div>
+                        <div class="rounded-[2rem] overflow-hidden w-full h-full bg-slate-900 relative">
+                            <!-- Screen Content -->
+                            
+                            <!-- Header -->
+                            <div class="absolute top-0 w-full p-6 pt-8 bg-gradient-to-b from-black/80 to-transparent z-10 flex justify-between text-white">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                                    <span class="font-mono text-xs">LIVE</span>
+                                </div>
+                                <span class="text-xs">4K HDR</span>
+                            </div>
+
+                            <!-- The Feed Image -->
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Living Room Feed" 
+                                 class="absolute inset-0 w-full h-full object-cover">
+
+                            <!-- Face Recognition Overlay -->
+                            <div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 border-2 border-brand-blue w-32 h-32 rounded-lg shadow-[0_0_20px_rgba(0,122,255,0.5)] flex flex-col items-center justify-end pb-2">
+                                <div class="bg-brand-blue text-white text-[10px] px-2 py-1 rounded-full">Owner Detected</div>
+                            </div>
+
+                            <!-- Bottom Controls -->
+                            <div class="absolute bottom-0 w-full p-6 bg-white/10 backdrop-blur-md border-t border-white/10">
+                                <div class="flex justify-between items-center">
+                                    <button class="p-3 rounded-full bg-white/20 text-white hover:bg-white hover:text-black transition"><i data-lucide="mic"></i></button>
+                                    <button class="p-4 rounded-full bg-brand-blue text-white shadow-lg transform -translate-y-4 border-4 border-slate-900"><i data-lucide="camera"></i></button>
+                                    <button class="p-3 rounded-full bg-white/20 text-white hover:bg-white hover:text-black transition"><i data-lucide="bell"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Text -->
+                <div class="order-1 lg:order-2 space-y-6">
+                    <h2 class="text-4xl font-bold text-slate-900">See everything, <br>from anywhere.</h2>
+                    <p class="text-slate-500 text-lg leading-relaxed">
+                        The Sentinel app puts total control in your pocket. With ultra-low latency streaming, you can check in on your home in real-time, 4K resolution.
+                    </p>
+                    
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start gap-4">
+                            <div class="bg-blue-50 p-2 rounded-lg text-brand-blue mt-1">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-900">Instant Alerts</h3>
+                                <p class="text-sm text-slate-500">Get notified within milliseconds of motion detection.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="bg-blue-50 p-2 rounded-lg text-brand-blue mt-1">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-slate-900">Familiar Faces</h3>
+                                <p class="text-sm text-slate-500">AI distinguishes between family, friends, and strangers.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature 2: Night Vision (Interactive Slider) -->
+    <section id="night-vision" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Clear as day. <span class="text-brand-blue">Even at night.</span></h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">
+                Our advanced infrared sensor array penetrates pitch black darkness to reveal details others miss. 
+                <span class="text-brand-blue font-medium">Slide to compare.</span>
+            </p>
+        </div>
+
+        <!-- Comparison Slider -->
+        <div class="max-w-5xl mx-auto px-4 h-[400px] md:h-[600px]">
+            <div class="slider-container w-full h-full rounded-2xl shadow-2xl border border-slate-700 relative group">
+                
+                <!-- Right Image (Night Mode / Enhanced) -->
+                <!-- Using a slightly green/bright filtered version to represent Night Vision -->
+                <div class="slider-image" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80'); filter: grayscale(100%) sepia(50%) hue-rotate(90deg) brightness(1.2) contrast(1.2);">
+                    <div class="absolute top-6 right-6 bg-green-500/20 backdrop-blur-sm px-4 py-1 rounded-full border border-green-500/50 text-green-400 text-sm font-mono font-bold">
+                        NIGHT MODE ON
+                    </div>
+                </div>
+
+                <!-- Left Image (Standard Low Light / Dark) -->
+                <!-- This div width will change -->
+                <div id="resize-div" class="slider-image overflow-hidden w-1/2 border-r border-white/20" style="width: 50%;">
+                    <div class="w-full h-full relative">
+                         <div style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80'); filter: brightness(0.2) blur(1px);" class="absolute inset-0 bg-cover bg-center w-[100vw] max-w-5xl"></div> <!-- Fixed width inner to prevent squishing -->
+                         <div class="absolute top-6 left-6 bg-black/50 backdrop-blur-sm px-4 py-1 rounded-full border border-white/10 text-white/70 text-sm font-mono">
+                             STANDARD CAM
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Handle -->
+                <div id="slider-handle" class="resize-handle left-1/2"></div>
+                
+                <!-- Input Range for functionality -->
+                <input type="range" min="0" max="100" value="50" id="slider-range" 
+                       class="absolute top-0 left-0 w-full h-full opacity-0 cursor-ew-resize z-30">
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Specs -->
+    <section id="specs" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Tech Specs</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Spec 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-brand-blue mb-6">
+                        <i data-lucide="battery" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">2-Year Battery Life</h3>
+                    <p class="text-slate-500">
+                        Forget charging. Our ultra-efficient chipset ensures your camera runs for up to 24 months on a single charge.
+                    </p>
+                </div>
+
+                <!-- Spec 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-brand-blue mb-6">
+                        <i data-lucide="scan-face" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Face Recognition</h3>
+                    <p class="text-slate-500">
+                        On-device AI processing learns frequent visitors and alerts you only when it matters, protecting your privacy.
+                    </p>
+                </div>
+
+                <!-- Spec 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-brand-blue mb-6">
+                        <i data-lucide="cloud" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Secure Cloud</h3>
+                    <p class="text-slate-500">
+                        30-day rolling history stored on encrypted servers. Access your footage from anywhere in the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 bg-slate-900 rounded flex items-center justify-center text-white">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-bold text-lg text-slate-900">Sentinel</span>
+                </div>
+                <div class="flex space-x-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-brand-blue">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-blue">Terms of Service</a>
+                    <a href="#" class="hover:text-brand-blue">Support</a>
+                </div>
+                <div class="text-sm text-slate-400">
+                    &copy; 2023 Sentinel Technologies Inc.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Glass Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/80', 'backdrop-blur-lg', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/80', 'backdrop-blur-lg', 'shadow-sm');
+            }
+        });
+
+        // Night Vision Slider Logic
+        const sliderRange = document.getElementById('slider-range');
+        const resizeDiv = document.getElementById('resize-div');
+        const sliderHandle = document.getElementById('slider-handle');
+
+        sliderRange.addEventListener('input', (e) => {
+            const sliderPos = e.target.value;
+            // Update width of the left image container
+            resizeDiv.style.width = `${sliderPos}%`;
+            // Update handle position
+            sliderHandle.style.left = `${sliderPos}%`;
+        });
+
+        // Initial trigger to set positions
+        resizeDiv.style.width = '50%';
+        sliderHandle.style.left = '50%';
+    </script>
+</body>
+</html>
